@@ -33,7 +33,7 @@ const Dashboard = () => {
             // LeetCode
             if (lcUser) {
                 try {
-                    const res = await fetch('http://localhost:5000/api/stats/leetcode', {
+                    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/stats/leetcode`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username: lcUser })
@@ -46,7 +46,7 @@ const Dashboard = () => {
             // CodeChef
             if (ccUser) {
                 try {
-                    const res = await fetch('http://localhost:5000/api/stats/codechef', {
+                    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/stats/codechef`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username: ccUser })
@@ -59,7 +59,7 @@ const Dashboard = () => {
             // GFG
             if (gfgUser) {
                 try {
-                    const res = await fetch('http://localhost:5000/api/stats/gfg', {
+                    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/stats/gfg`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username: gfgUser })

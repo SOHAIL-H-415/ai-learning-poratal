@@ -10,7 +10,7 @@ const Sidebar = () => {
     const [showSettings, setShowSettings] = React.useState(false);
 
     React.useEffect(() => {
-        fetch('http://localhost:5000/api/curriculum')
+        fetch(`${import.meta.env.VITE_API_URL}/api/curriculum`)
             .then(res => res.json())
             .then(data => setWeeks(data))
             .catch(err => console.error("Failed to fetch curriculum:", err));

@@ -12,7 +12,7 @@ const WeekView = () => {
     const [progress, setProgress] = useState({});
 
     useEffect(() => {
-        fetch(`http://localhost:5000/api/curriculum/${id}`)
+        fetch(`${import.meta.env.VITE_API_URL}/api/curriculum/${id}`)
             .then(res => res.json())
             .then(data => {
                 setWeekData(data);
@@ -23,7 +23,7 @@ const WeekView = () => {
             .catch(err => console.error(err));
 
         // Fetch progress
-        fetch('http://localhost:5000/api/progress')
+        fetch(`${import.meta.env.VITE_API_URL}/api/progress`)
             .then(res => res.json())
             .then(data => setProgress(data))
             .catch(err => console.error(err));
